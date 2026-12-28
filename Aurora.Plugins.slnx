@@ -1,0 +1,18 @@
+<Solution>
+  <Project Path="UTSL/LazyAPI/LazyAPI.UnifierTSL.csproj" />
+  <Project Path="UTSL/WorldSwitchRouter/WorldSwitchRouter.csproj" />
+  <Project Path="UTSL/UTSLServerPlugin/src/WorldCommandChannel/WorldCommandChannel.csproj" />
+  <Project Path="UTSL/EdgeStitch/EdgeStitch.csproj" />
+  <Project Path="UTSL/AntiCheatingTool/AntiCheatingTool.UnifierTSL.csproj" />
+  <Project Path="UTSL/CGive/source/CGive.UnifierTSL.csproj" />
+  <Project Path="UTSL/CommandTool/CommandTool.UnifierTSL.csproj" />
+  <Project Path="UTSL/FixTools/source/FixTools.UnifierTSL.csproj" />
+  <Project Path="UTSL/HouseRegion/HouseRegion.csproj" />
+  <Project Path="UTSL/PigeonCityPolicy/source/PigeonCityPolicy.csproj" />
+  <Project Path="UTSL/PlacementCompat/PlacementCompat.csproj" />
+  <Project Path="UTSL/PlayerReward/PlayerReward.UnifierTSL.csproj" />
+  <Project Path="UTSL/ProgressBag/ProgressBag.UnifierTSL.csproj" />
+  <Project Path="UTSL/TeleportRequest/source/TeleportRequest.UnifierTSL.csproj" />
+  <Project Path="UTSL/TileHelper/TileHelper.UnifierTSL.csproj" />
+  <Project Path="UTSL/VeinMiner/VeinMiner.UnifierTSL.csproj" />
+</Solution>

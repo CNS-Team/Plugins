@@ -1,0 +1,8 @@
+{
+  "README": {
+    "Description": "贴边换乘，地面优先，原高度回退，可选三图同步昼夜、天气、通关与礼包条件"
+  },
+  "README.en-US": {
+    "Description": "Edge transfer with spawn confirmation and optional three-world clock, weather and progression sync"
+  }
+}

@@ -1,0 +1,7 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)UtslReferences.props" />
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)LazyAPI.UnifierTSL.csproj" Private="false" />
+    <Compile Include="$(MSBuildThisFileDirectory)source/I18n.cs" Link="I18n.cs" Condition="'$(LazyApiIncludeI18n)' != 'false'" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,34 @@
+<Project>
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+		<LangVersion>latest</LangVersion>
+        <!-- UTSL 插件不需要把第三方依赖复制到 out/：宿主已经带了 UnifierTSL / TShockAPI 及其依赖。
+             需要私有依赖的插件请走 ModuleDependencies + dependencies.json（参考 UTSL 自带的 Atelier 插件）。 -->
+        <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <OutputPath>$(MSBuildThisFileDirectory)out/$(Configuration)/$(MSBuildProjectName)</OutputPath>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+        <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+    </PropertyGroup>
+
+    <!-- Set UnifierTSLRepo to build against the pinned manager checkout. -->
+    <Import Project="../LazyAPI/UtslReferences.props" Condition="'$(UnifierTSLRepo)' == ''" />
+    <ItemGroup Condition="'$(UnifierTSLRepo)' == ''">
+        <Reference Include="NuGet.Versioning" HintPath="$(UtslReferenceDir)/NuGet.Versioning.dll" Private="false" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(UnifierTSLRepo)' != ''">
+        <ProjectReference Include="$(UnifierTSLRepo)/src/UnifierTSL/UnifierTSL.csproj" Private="false" ExcludeAssets="runtime" />
+        <ProjectReference Include="$(UnifierTSLRepo)/src/Plugins/TShockAPI/TShockAPI.csproj" Private="false" ExcludeAssets="runtime" />
+    </ItemGroup>
+    <ItemGroup>
+        <Compile Include="../Shared/**/*.cs" />
+        <EmbeddedResource Include="./i18n/*.mo">
+            <LogicalName>i18n.%(FileName).mo</LogicalName>
+        </EmbeddedResource>
+    </ItemGroup>
+</Project>
