@@ -14,7 +14,13 @@ dotnet AurCore/TeleportRequest/tests/bin/Release/net10.0/TeleportRequest.Tests.d
 - [WorldInfo](AurCore/WorldInfo/) 提供 `/世界` 与切图完成提示。分别检查 `aurcore.world.info` 和额外的 `aurcore.world.arrival`。
 - [TeleportRequest](AurCore/TeleportRequest/) 提供 `/tpa`、`/tpahere`、回复及自动处理规则。宿主负责玩家会话、授权、计时与实际传送。
 
-正式项目仅输出各自的插件 DLL。宿主按清单将两个独立插件安装到 `Plugins/` 根目录。维护时走候选预检和确认流程。切勿覆盖活动 DLL。玩家帮助由宿主的指令模块提供，使用 `/help` 和 `/帮助`。
+- [HouseRegion](AurCore/HouseRegion/) 和 [VeinMiner](AurCore/VeinMiner/) 提供房屋保护、回家与连锁采矿规则。
+- [EdgeStitch](AurCore/EdgeStitch/)、[WorldSwitchRouter](AurCore/WorldSwitchRouter/) 和 [WorldCommandChannel](AurCore/WorldCommandChannel/) 提供接缝、地图选择与分图控制规则。
+- [CGive](AurCore/CGive/)、[ProgressBag](AurCore/ProgressBag/) 和 [PlayerReward](AurCore/PlayerReward/) 提供离线发放、进度礼包和赞助礼包规则。
+- [PigeonCityPolicy](AurCore/PigeonCityPolicy/)、[CommandTool](AurCore/CommandTool/) 和 [TileHelper](AurCore/TileHelper/) 提供主城、交互指令与建筑模板规则。
+- [AntiCheatingTool](AurCore/AntiCheatingTool/) 和 [FixTools](AurCore/FixTools/) 提供行为校验及备份维护规则。
+
+15 个规则项目各输出一个 DLL。放置路径为 `Plugins/AurCore.<名称>.dll`，由宿主按清单安装。宿主负责存档、事件、访问校验和事务。只有已登记且契约匹配的规则支持预检换版。先确认实例和候选摘要，再执行切换。切勿覆盖活动 DLL。帮助由宿主内置，使用 `/help`、`/帮助`、`/?` 或 `/helpplus`。
 
 ## UTSL 与 TShock
 

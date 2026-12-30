@@ -2,4 +2,17 @@
   <Project Path="AurCore/WorldInfo/AurCore.WorldInfo.csproj" />
   <Project Path="AurCore/TeleportRequest/AurCore.TeleportRequest.csproj" />
   <Project Path="AurCore/TeleportRequest/tests/TeleportRequest.Tests.csproj" />
+  <Project Path="AurCore/HouseRegion/AurCore.HouseRegion.csproj" />
+  <Project Path="AurCore/VeinMiner/AurCore.VeinMiner.csproj" />
+  <Project Path="AurCore/EdgeStitch/AurCore.EdgeStitch.csproj" />
+  <Project Path="AurCore/WorldSwitchRouter/AurCore.WorldSwitchRouter.csproj" />
+  <Project Path="AurCore/WorldCommandChannel/AurCore.WorldCommandChannel.csproj" />
+  <Project Path="AurCore/CGive/AurCore.CGive.csproj" />
+  <Project Path="AurCore/ProgressBag/AurCore.ProgressBag.csproj" />
+  <Project Path="AurCore/PlayerReward/AurCore.PlayerReward.csproj" />
+  <Project Path="AurCore/PigeonCityPolicy/AurCore.PigeonCityPolicy.csproj" />
+  <Project Path="AurCore/CommandTool/AurCore.CommandTool.csproj" />
+  <Project Path="AurCore/TileHelper/AurCore.TileHelper.csproj" />
+  <Project Path="AurCore/AntiCheatingTool/AurCore.AntiCheatingTool.csproj" />
+  <Project Path="AurCore/FixTools/AurCore.FixTools.csproj" />
 </Solution>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>AurCore.PigeonCityPolicy</AssemblyName>
+    <Version>1.0.0</Version>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="PigeonCityPolicy.cs" />
+    <Reference Include="AurCore.API" HintPath="$(AurCoreApiPath)" Private="false" />
+  </ItemGroup>
+  <Target Name="RequireAurCoreApi" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(AurCoreApiPath)' == '' Or !Exists('$(AurCoreApiPath)')"
+           Text="请使用 -p:AurCoreApiPath=... 指定 SDK 中的 AurCore.API.dll。" />
+  </Target>
+</Project>
