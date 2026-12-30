@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AurCore/WorldInfo/AurCore.WorldInfo.csproj" />
+  <Project Path="AurCore/TeleportRequest/AurCore.TeleportRequest.csproj" />
+  <Project Path="AurCore/TeleportRequest/tests/TeleportRequest.Tests.csproj" />
+</Solution>
