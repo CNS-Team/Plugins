@@ -4,7 +4,7 @@
 
 ## 构建与测试
 
-使用 .NET 10 SDK 和包含 `ITeleportRequest` 的 AurCore 0.2.0 SDK。将示例路径替换成所配 `AurCore.API.dll` 的绝对路径。
+使用 .NET 10 SDK 和包含 `ITeleportRequest` 的 AurCore 0.3.0 SDK。将示例路径替换成所配 `AurCore.API.dll` 的绝对路径。
 
 ```text
 dotnet build AurCore.TeleportRequest.csproj -c Release -p:AurCoreApiPath="C:\SDK\AurCore.API.dll"
@@ -49,7 +49,7 @@ string toMover = rules.Completed("甲", here: true, recipient: true);
 
 ## 配套宿主
 
-发起需 `tprequest.tpat`，接受与拒绝需 `tprequest.gettpr`，切换自动处理需 `tprequest.tpauto`，切换接收开关需 `tshock.tp.block`。普通发起权不包含覆盖权。玩家可在 `/帮助` 中查看自己能用的指令。
+发起需 `tprequest.tpat`，接受与拒绝需 `tprequest.gettpr`，切换自动处理需 `tprequest.tpauto`，切换接收开关需 `aurgame.tp.block`。普通发起权不包含覆盖权。玩家可在 `/帮助` 中查看自己能用的指令。
 
 宿主的 `tpconfig.json` 可填写以下字段。默认每 3 秒提醒一次，发出 3 次提醒，下个间隔结束时超时。跨图需开启开关，且两个世界编号在同一个互通组中。空组列表只允许同图。示例编号需替换为自己的世界编号。
 

@@ -26,3 +26,9 @@ refs/
 *.user.config
 *.nupkg
 *.7z
+*.rpt
+*.binlog
+*.sqlite
+*.secret.json
+.vscode/
+.idea/

@@ -10,4 +10,4 @@
 {"启用":false,"世界链":["示例林·西","示例林","示例林·东"],"仅朝外移动时触发":true,"落点内缩_格":1}
 ```
 
-`/stitch status` 查看状态。`/stitch on|off|diag|reload` 需要 `edgestitch.admin`。跨图海螺另需原生物品事件和 `tshock.tp.magicconch`。本插件不执行世界转换、持久化或网络操作。
+`/stitch status` 查看状态。`/stitch on|off|diag|reload` 需要 `edgestitch.admin`。跨图海螺另需原生物品事件和 `aurgame.tp.magicconch`。本插件不执行世界转换、持久化或网络操作。

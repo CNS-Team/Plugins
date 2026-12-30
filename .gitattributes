@@ -1,8 +1,3 @@
-* text=auto
-*.cs text eol=lf
-*.csproj text eol=lf
-*.slnx text eol=lf
-*.png binary
+* text=auto eol=lf
 *.ico binary
-*.template -text
-*.sql -text
+*.png binary
