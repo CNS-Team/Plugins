@@ -20,7 +20,9 @@ dotnet AurCore/TeleportRequest/tests/bin/Release/net10.0/TeleportRequest.Tests.d
 - [PigeonCityPolicy](AurCore/PigeonCityPolicy/)、[CommandTool](AurCore/CommandTool/) 和 [TileHelper](AurCore/TileHelper/) 提供主城、交互指令与建筑模板规则。
 - [AntiCheatingTool](AurCore/AntiCheatingTool/) 和 [FixTools](AurCore/FixTools/) 提供行为校验及备份维护规则。
 
-15 个规则项目各输出一个 DLL。放置路径为 `Plugins/AurCore.<名称>.dll`，由宿主按清单安装。宿主负责存档、事件、访问校验和事务。只有已登记且契约匹配的规则支持预检换版。先确认实例和候选摘要，再执行切换。切勿覆盖活动 DLL。帮助由宿主内置，使用 `/help`、`/帮助`、`/?` 或 `/helpplus`。
+15 个规则项目各输出一个 DLL。构建输出和程序集标识保留 `AurCore.` 前缀。宿主按清单安装时恢复原文件名，14 个独立插件放在 `Plugins/`，例如 `Plugins/HouseRegion.dll`。FixTools 的安装路径为 `Plugins/Core/FixTools.dll`，其源码仍在本库。
+
+宿主负责存档、事件、访问校验和事务。只有已登记且契约匹配的规则支持预检换版。先确认实例和候选摘要，再执行切换。切勿覆盖活动 DLL。帮助由指令核心提供，使用 `/help`、`/帮助`、`/?` 或 `/helpplus`。
 
 ## UTSL 与 TShock
 
