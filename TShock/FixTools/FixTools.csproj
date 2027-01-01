@@ -19,7 +19,7 @@
     <Reference Include="HttpServer"><HintPath>$(TShockRoot)\bin\HttpServer.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="ModFramework"><HintPath>$(TShockRoot)\bin\ModFramework.dll</HintPath><Private>false</Private></Reference>
     <PackageReference Include="GetText.NET" Version="8.0.5" PrivateAssets="all" ExcludeAssets="runtime" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" PrivateAssets="all" ExcludeAssets="runtime" />
   </ItemGroup>
   <ItemGroup><Compile Include="../Shared/I18n.cs" Link="ProgressControl/I18n.cs" /></ItemGroup>
 </Project>
