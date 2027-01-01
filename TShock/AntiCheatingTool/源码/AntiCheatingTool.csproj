@@ -16,6 +16,6 @@
     <Reference Include="OTAPI.Runtime"><HintPath>$(TShockRoot)\bin\OTAPI.Runtime.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="TerrariaServer"><HintPath>$(TShockRoot)\bin\TerrariaServer.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="ModFramework"><HintPath>$(TShockRoot)\bin\ModFramework.dll</HintPath><Private>false</Private></Reference>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" PrivateAssets="all" ExcludeAssets="runtime" />
   </ItemGroup>
 </Project>
