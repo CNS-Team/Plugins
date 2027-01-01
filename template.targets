@@ -26,7 +26,7 @@
 
     <ItemGroup>
         <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-6qmf-mmc7-6c2p"/>
-        <PackageReference Include="TShock" Version="6.1.0" Condition="'$(TShockRoot)' == ''">
+        <PackageReference Include="TShock" Version="6.2.1" Condition="'$(TShockRoot)' == ''">
             <IncludeAssets>compile</IncludeAssets>
         </PackageReference>
     </ItemGroup>
