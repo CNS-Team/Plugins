@@ -37,7 +37,7 @@
             <HintPath>$(TShockRoot)/bin/%(Identity).dll</HintPath>
             <Private>false</Private>
         </Reference>
-        <PackageReference Include="GetText.NET" Version="8.0.5" />
+        <PackageReference Include="GetText.NET" Version="10.0.1" />
         <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     </ItemGroup>
 
