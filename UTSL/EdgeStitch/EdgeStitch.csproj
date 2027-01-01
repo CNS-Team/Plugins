@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <Import Project="../LazyAPI/UtslReferences.props"/>
+
+    <PropertyGroup>
+        <AssemblyName>EdgeStitch</AssemblyName>
+        <RootNamespace>EdgeStitch</RootNamespace>
+        <Version>1.8.0</Version>
+    </PropertyGroup>
+
+    <ItemGroup><ProjectReference Include="../LazyAPI/LazyAPI.UnifierTSL.csproj" Private="false" /></ItemGroup>
+    <ItemGroup><Compile Remove="tests/**/*.cs" /><EmbeddedResource Include="manifest.json" /></ItemGroup>
+  <!-- Reserve one managed resource. The release tool changes only its contents. -->
+  <ItemGroup>
+    <EmbeddedResource Include="$(BaseIntermediateOutputPath)$(Configuration)/$(TargetFramework)/utsl-feature.bin" LogicalName="UTSL.Feature.v1" />
+  </ItemGroup>
+  <Target Name="PrepareFeatureResource" BeforeTargets="PrepareForBuild">
+    <MakeDir Directories="$(BaseIntermediateOutputPath)$(Configuration)/$(TargetFramework)/" />
+    <WriteLinesToFile File="$(BaseIntermediateOutputPath)$(Configuration)/$(TargetFramework)/utsl-feature.bin" Encoding="ASCII" Overwrite="true"
+                      WriteOnlyWhenDifferent="true" Lines="$([System.String]::Copy('0').PadRight(32768, '0'))" />
+  </Target>
+</Project>

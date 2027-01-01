@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../LazyAPI/UtslReferences.props" />
+  <PropertyGroup>
+    <AssemblyName>VeinMiner</AssemblyName>
+    <Version>2.0.1</Version>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="source/Vein.cs;source/VeinMiner.cs;source/OreMarks.cs" />
+    <Compile Include="../Shared/RewardActivity.cs" Link="Activity.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+* text=auto
+*.cs text eol=lf
+*.csproj text eol=lf
+*.slnx text eol=lf
+*.png binary
+*.ico binary
+*.template -text
+*.sql -text
+# Keep original line endings in legacy sources.
+TShock/Reference/** -text !eol

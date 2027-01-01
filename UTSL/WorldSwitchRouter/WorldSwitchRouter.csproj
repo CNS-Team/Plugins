@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><LazyApiIncludeI18n>false</LazyApiIncludeI18n></PropertyGroup>
+  <Import Project="../LazyAPI/LazyAPI.props" />
+  <PropertyGroup>
+    <AssemblyName>WorldSwitchRouter</AssemblyName>
+    <Version>0.4.3</Version>
+  </PropertyGroup>
+  <ItemGroup><Compile Remove="tests/**/*.cs" /></ItemGroup>
+</Project>
