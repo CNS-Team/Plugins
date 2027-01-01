@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <UtslRuntimeDir Condition="'$(UtslRuntimeDir)' == ''">$(UTSL_RUNTIME_DIR)</UtslRuntimeDir>
+    <UtslRuntimeDir Condition="'$(UtslRuntimeDir)' == ''">$(UtBase)</UtslRuntimeDir>
+    <UtBase Condition="'$(UtBase)' == ''">$(UtslRuntimeDir)</UtBase>
+    <UtslReferenceDir Condition="'$(UtslReferenceDir)' == ''">$(UtslRuntimeDir)/lib</UtslReferenceDir>
+    <TShockReferenceDir Condition="'$(TShockReferenceDir)' == '' and Exists('$(UtslRuntimeDir)/plugins/TShockAPI/TShockAPI.dll')">$(UtslRuntimeDir)/plugins/TShockAPI</TShockReferenceDir>
+    <TShockReferenceDir Condition="'$(TShockReferenceDir)' == '' and Exists('$(UtslReferenceDir)/TShockAPI.dll')">$(UtslReferenceDir)</TShockReferenceDir>
+    <TShockReferenceDir Condition="'$(TShockReferenceDir)' == ''">$(UtslRuntimeDir)/plugins</TShockReferenceDir>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+  </PropertyGroup>
+</Project>

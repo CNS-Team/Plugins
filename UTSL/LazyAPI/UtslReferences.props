@@ -1,0 +1,28 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UtslRuntimeDir Condition="'$(UtslRuntimeDir)' == ''">$(UTSL_RUNTIME_DIR)</UtslRuntimeDir>
+    <UtslReferenceDir Condition="'$(UtslReferenceDir)' == ''">$(UtslRuntimeDir)/lib</UtslReferenceDir>
+    <TShockReferenceDir Condition="'$(TShockReferenceDir)' == '' and Exists('$(UtslRuntimeDir)/plugins/TShockAPI/TShockAPI.dll')">$(UtslRuntimeDir)/plugins/TShockAPI</TShockReferenceDir>
+    <TShockReferenceDir Condition="'$(TShockReferenceDir)' == ''">$(UtslRuntimeDir)/plugins</TShockReferenceDir>
+    <TShockLibraryDir Condition="'$(TShockLibraryDir)' == '' and Exists('$(TShockReferenceDir)/lib/linq2db.dll')">$(TShockReferenceDir)/lib</TShockLibraryDir>
+    <TShockLibraryDir Condition="'$(TShockLibraryDir)' == ''">$(UtslReferenceDir)</TShockLibraryDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="UnifierTSL;OTAPI;OTAPI.Runtime;Newtonsoft.Json;MonoMod.Utils;ModFramework" >
+      <HintPath>$(UtslReferenceDir)/%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TShockAPI" HintPath="$(TShockReferenceDir)/TShockAPI.dll" Private="false" />
+    <Reference Include="linq2db;GetText;Microsoft.Data.Sqlite">
+      <HintPath>$(TShockLibraryDir)/%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HttpServer" HintPath="$(TShockLibraryDir)/HttpServer.dll" Private="false" Condition="Exists('$(TShockLibraryDir)/HttpServer.dll')" />
+  </ItemGroup>
+  <Target Name="ValidateLazyApiRuntime" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(UtslReferenceDir)/UnifierTSL.dll') or !Exists('$(TShockReferenceDir)/TShockAPI.dll') or !Exists('$(TShockLibraryDir)/linq2db.dll')" Text="Set UtslRuntimeDir to an extracted UTSL instance with lib and plugins/TShockAPI." />
+  </Target>
+</Project>

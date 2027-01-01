@@ -262,3 +262,34 @@ __pycache__/
 
 /Localizer/Plugins
 /Localizer/lib
+
+# Platform builds, local server state and signing files
+bin/
+obj/
+out/
+*.key
+*.dll
+*.exe
+*.zip
+*.db
+*.sqlite*
+refs/
+.env*
+*.pem
+*.p12
+*.wld*
+*.plr*
+*.bak
+*.sql.gz
+*.dmp
+*.local.json
+*.user.config
+*.7z
+.DS_Store
+.vscode/
+*.snk
+*.local.*
+[Oo]ut/
+*.tar.gz
+*.rar
+*.bin

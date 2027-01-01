@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="TShock/LazyAPI/LazyAPI.csproj" />
+  <Project Path="TShock/AntiCheatingTool/源码/AntiCheatingTool.csproj" />
+  <Project Path="TShock/CGive/CGive.csproj" />
+  <Project Path="TShock/CommandTool/CommandTool.csproj" />
+  <Project Path="TShock/FixTools/FixTools.csproj" />
+  <Project Path="TShock/PlayerReward/PlayerReward.csproj" />
+  <Project Path="TShock/ProgressBag/ProgressBag.csproj" />
+  <Project Path="TShock/TeleportRequest/TeleportRequest.csproj" />
+  <Project Path="TShock/VeinMiner/VeinMiner.csproj" />
+</Solution>

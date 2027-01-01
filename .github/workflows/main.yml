@@ -1,51 +1,62 @@
-name: Main
+name: Plugin checks
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
 
-defaults:
-  run:
-    shell: pwsh
+permissions:
+  contents: read
 
 jobs:
   build:
-    name: Build Plugins
-    runs-on: ubuntu-latest
-
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
+      - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
-          submodules: 'recursive'
-
-      - name: Setup dotnet
-        uses: actions/setup-dotnet@v4
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.300'
+          dotnet-version: '10.0.x'
 
-      - name: Build
+      - name: Validate platform projects
         run: |
-          dotnet build -c Release
+          $roots = @{
+            'TShock.slnx' = 'TShock/'
+            'Aurora.Plugins.slnx' = 'UTSL/'
+            'TShock/Reference/Reference.slnx' = ''
+          }
+          foreach ($entry in $roots.GetEnumerator()) {
+            $solution = [xml](Get-Content -LiteralPath $entry.Key -Raw)
+            $folder = Split-Path -Parent (Resolve-Path -LiteralPath $entry.Key).Path
+            $projects = @($solution.SelectNodes('//Project/@Path') | ForEach-Object { $_.Value })
+            if (!$projects.Count) { throw "Empty solution $($entry.Key)" }
+            foreach ($path in $projects) {
+              if (!$path.StartsWith($entry.Value) -or $path -match '(^|/)\.\./|^TShock/Reference/') {
+                throw "Unexpected project $path in $($entry.Key)"
+              }
+              if (!(Test-Path -LiteralPath (Join-Path $folder $path) -PathType Leaf)) {
+                throw "Missing project $path"
+              }
+            }
+          }
 
-      - name: CI Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Artifact
-          path: |
-            out/Release
-
-      - name: Prepare Artifact
-        id: pa
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+      - name: Build TShock with the official 6.2.1 runtime
         run: |
-          Compress-Archive -Path out/Release/* Artifact.zip
-          echo "TAG_NAME=v$(git rev-list --count HEAD)" >> $env:GITHUB_OUTPUT
+          $zip = Join-Path $env:RUNNER_TEMP 'tshock621.zip'
+          $root = Join-Path $env:RUNNER_TEMP 'tshock621'
+          Invoke-WebRequest -Uri 'https://github.com/Pryaxis/TShock/releases/download/v6.2.1/TShock-6.2.1-for-Terraria-1.4.5.8-win-x64-Release.zip' -OutFile $zip -MaximumRetryCount 2
+          if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne '5f57eda7f0bda8305b1fdc23b0ca5ffbce8b2cfaa63c3935fd94708c5a9ece40') {
+            throw 'Unexpected TShock release digest'
+          }
+          Expand-Archive -LiteralPath $zip -DestinationPath $root
+          dotnet build TShock.slnx -c Release "-p:TShockRoot=$root"
 
-      - name: Release
-        uses: softprops/action-gh-release@v2
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        with:
-          prerelease: true
-          tag_name: ${{ steps.pa.outputs.TAG_NAME }}
-          name: Release ${{ steps.pa.outputs.TAG_NAME }}
-          files: Artifact.zip
+      - name: Test UTSL mining rules
+        run: dotnet run --project UTSL/VeinMiner/tests/VeinMiner.Tests.csproj -c Release

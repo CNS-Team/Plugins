@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>$(MSBuildProjectName)</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>FixTools</AssemblyName>
+    <OutputPath>..\..\out\$(Configuration)\FixTools\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <TShockRoot Condition="'$(TShockRoot)' == ''">$(TSHOCK_ROOT)</TShockRoot>
+    <NoWarn>$(NoWarn);CS0162;CS0219;CS0618;CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625;CS8632;CS0168</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="TShockAPI"><HintPath>$(TShockRoot)\ServerPlugins\TShockAPI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OTAPI"><HintPath>$(TShockRoot)\bin\OTAPI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OTAPI.Runtime"><HintPath>$(TShockRoot)\bin\OTAPI.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TerrariaServer"><HintPath>$(TShockRoot)\bin\TerrariaServer.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="HttpServer"><HintPath>$(TShockRoot)\bin\HttpServer.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ModFramework"><HintPath>$(TShockRoot)\bin\ModFramework.dll</HintPath><Private>false</Private></Reference>
+    <PackageReference Include="GetText.NET" Version="8.0.5" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+  <ItemGroup><Compile Include="../Shared/I18n.cs" Link="ProgressControl/I18n.cs" /></ItemGroup>
+</Project>
