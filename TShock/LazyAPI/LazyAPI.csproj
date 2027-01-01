@@ -4,7 +4,7 @@
 
     <ItemGroup>
         <PackageReference Include="MonoMod.Utils" Version="25.0.14" PrivateAssets="all" ExcludeAssets="runtime" />
-        <PackageReference Include="linq2db" Version="6.2.1" />
+        <PackageReference Include="linq2db" Version="6.6.0" />
     </ItemGroup>
 
     <ItemGroup>
