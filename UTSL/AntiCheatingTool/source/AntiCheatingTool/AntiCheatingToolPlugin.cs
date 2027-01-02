@@ -1,4 +1,5 @@
 using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.IO;
 using Microsoft.Xna.Framework;
@@ -14,7 +15,7 @@ using TShockAPI.Hooks;
 
 namespace AntiCheatingTool;
 
-[PluginMetadata("AntiCheatingTool", "2.1.3.0", "yu", "出生点保护区拓展版")]
+[PluginMetadata("AntiCheatingTool", "2.1.4.0", "yu", "出生点保护区拓展版")]
 public partial class AntiCheatingToolPlugin : TerrariaPlugin, IHotReloadPlugin
 {
 	private const int MaxPlayers = 256;
@@ -35,7 +36,7 @@ public partial class AntiCheatingToolPlugin : TerrariaPlugin, IHotReloadPlugin
 
 	public override string Author => "yu";
 
-	public override Version Version => new Version(2, 1, 3, 0);
+	public override Version Version => new Version(2, 1, 4, 0);
 
 	public override string Description => "出生点保护区拓展版：弹幕/召唤拦截 + 地表防爆 + 防物品洪水 + 多箱保护";
 
@@ -181,31 +182,45 @@ public partial class AntiCheatingToolPlugin : TerrariaPlugin, IHotReloadPlugin
 
 	private static void HandleChestProtection(Config cfg, GetDataEventArgs args, TSPlayer plr)
 	{
-		int maxOpenChests = cfg.MultiChestProtect.MaxOpenChests;
+		// 31 的预检查可能已经写入 ActiveChest，但箱子被占用、请求取消或
+		// 切图后，原版玩家并未打开它。负数代表关闭或个人仓库。
+		var player = plr.TPlayer;
+		if (player == null)
+		{
+			args.Handled = true;
+			return;
+		}
+		int current = player.chest;
+		plr.ActiveChest = current;
+		int limit = cfg.MultiChestProtect.MaxOpenChests;
 		if ((int)args.MsgID == 33)
 		{
-			short num;
-			try
+			var bytes = args.Msg.readBuffer;
+			if (args.Length < 2 || args.Index < 0 || args.Index > bytes.Length - 2)
 			{
-				using MemoryStream input = new MemoryStream(args.Msg.readBuffer, args.Index, args.Length);
-				using BinaryReader binaryReader = new BinaryReader(input);
-				num = binaryReader.ReadInt16();
-			}
-			catch
-			{
+				args.Handled = true;
 				return;
 			}
-			if (num == -1 || num == plr.ActiveChest)
-			{
+			short requested = BinaryPrimitives.ReadInt16LittleEndian(bytes.AsSpan(args.Index));
+			// 关箱、个人仓库和当前箱子的同步仍交给原有权限及改名检查。
+			if (requested is >= -5 and <= -1 || requested == current || limit > 1)
 				return;
-			}
 		}
-		if (maxOpenChests <= 0 || (maxOpenChests == 1 && plr.ActiveChest != -1))
+		else if (limit > 1 || (limit == 1 && current < 0))
 		{
-			plr.ActiveChest = -1;
-			plr.SendData((MessageID)33, "", -1, 0f, 0f, 0f, 0);
-			((HandledEventArgs)args).Handled = true;
+			return;
 		}
+
+		// 拒绝第二个箱子时同步关掉原箱，避免服务端一直占用、客户端却已关闭。
+		args.Handled = true;
+		if (current >= 0)
+		{
+			player.chest = -1;
+			plr.ActiveChest = -1;
+			if (plr.Index >= 0)
+				plr.GetCurrentServer()?.NetMessage.TrySendData(80, -1, plr.Index, null, plr.Index, -1);
+		}
+		plr.SendData((MessageID)33, "", -1);
 	}
 
 	private void OnItemDrop(object sender, ItemDropEventArgs e)

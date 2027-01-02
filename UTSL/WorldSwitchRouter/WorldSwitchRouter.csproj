@@ -3,7 +3,7 @@
   <Import Project="../LazyAPI/LazyAPI.props" />
   <PropertyGroup>
     <AssemblyName>WorldSwitchRouter</AssemblyName>
-    <Version>0.4.3</Version>
+    <Version>0.4.4</Version>
   </PropertyGroup>
   <ItemGroup><Compile Remove="tests/**/*.cs" /></ItemGroup>
 </Project>

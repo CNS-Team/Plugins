@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RouterPath Condition="'$(RouterPath)' == ''">$(RuntimeDir)/plugins/WorldSwitchRouter.dll</RouterPath>
+    <GuardPath Condition="'$(GuardPath)' == ''">$(RuntimeDir)/plugins/AntiCheatingTool.dll</GuardPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AntiCheatingTool" HintPath="$(GuardPath)" />
+    <Reference Include="WorldSwitchRouter" HintPath="$(RouterPath)" />
+    <Reference Include="LazyAPI" HintPath="$(RuntimeDir)/plugins/LazyAPI.dll" />
+    <Reference Include="TShockAPI" HintPath="$(RuntimeDir)/plugins/TShockAPI/TShockAPI.dll"/>
+    <Reference Include="UnifierTSL" HintPath="$(RuntimeDir)/lib/UnifierTSL.dll"/>
+    <Reference Include="OTAPI" HintPath="$(RuntimeDir)/lib/OTAPI.dll"/>
+  </ItemGroup>
+</Project>

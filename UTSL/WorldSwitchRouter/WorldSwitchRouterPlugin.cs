@@ -21,8 +21,8 @@ using UnifierTSL.Servers;
 
 namespace WorldSwitchRouter;
 
-[PluginMetadata("WorldSwitchRouter", "0.4.3", "15-UTSL", "默认落地世界 + 代理链路下的断开重连式世界切换（方案B-2 · 14 契约）")]
-public sealed class WorldSwitchRouterPlugin : LazyAPI.RouterDispatch, IHotReloadPlugin
+[PluginMetadata("WorldSwitchRouter", "0.4.4", "15-UTSL", "默认落地世界 + 代理链路下的断开重连式世界切换（方案B-2 · 14 契约）")]
+public sealed partial class WorldSwitchRouterPlugin : LazyAPI.RouterDispatch, IHotReloadPlugin
 {
 	internal sealed record Pending(string WorldName, DateTime ExpireUtc);
 
@@ -89,53 +89,59 @@ public sealed class WorldSwitchRouterPlugin : LazyAPI.RouterDispatch, IHotReload
 	protected override LazyAPI.RouterHandlers CreateHandlers() =>
 		new(OnTick, OnSwitchJoinServer, OnPreServerTransfer, OnPostServerTransfer, SelfTest);
 
+	private static long nextCheck;
+	private static long lastWrite;
+	private static long lastLength = -1;
+	private static int reading;
+
 	private static void LoadSettings(bool createIfMissing)
 	{
+		long now = Environment.TickCount64;
+		if (!createIfMissing && now < Volatile.Read(ref nextCheck))
+			return;
+		// Different worlds may request a switch together. Keep the last complete snapshot
+		// available while the first caller checks the file; never wait for another world.
+		if (Interlocked.CompareExchange(ref reading, 1, 0) != 0)
+			return;
 		try
 		{
-			if (!string.IsNullOrEmpty(configPath) && File.Exists(configPath))
+			if (!createIfMissing && now < Volatile.Read(ref nextCheck))
+				return;
+			Volatile.Write(ref nextCheck, now + 1000);
+			if (string.IsNullOrEmpty(configPath))
+				return;
+			var file = new FileInfo(configPath);
+			if (!file.Exists)
 			{
-				Settings? settings = JsonSerializer.Deserialize<Settings>(File.ReadAllText(configPath));
-				if (settings != null)
+				lastLength = -1;
+				if (createIfMissing)
 				{
-					WorldSwitchRouterPlugin.settings = settings;
-					return;
+					file.Directory?.Create();
+					File.WriteAllText(configPath, JsonSerializer.Serialize(settings, new JsonSerializerOptions { WriteIndented = true }));
 				}
+				return;
 			}
+			long stamp = file.LastWriteTimeUtc.Ticks;
+			long length = file.Length;
+			if (!createIfMissing && lastWrite == stamp && lastLength == length)
+				return;
+			var candidate = JsonSerializer.Deserialize<Settings>(File.ReadAllText(configPath))
+				?? throw new InvalidDataException("世界路由配置为空");
+			file.Refresh();
+			if (!file.Exists || stamp != file.LastWriteTimeUtc.Ticks || length != file.Length)
+				return;
+			settings = candidate;
+			lastWrite = stamp;
+			lastLength = length;
 		}
 		catch (Exception ex)
 		{
-			try
-			{
-				TShock.Log.Warning("[WorldSwitchRouter] 配置解析失败，沿用上一次的值: " + ex.Message, null, null, 0, "WorldSwitchRouterPlugin.cs", "LoadSettings", 123);
-				return;
-			}
-			catch
-			{
-				return;
-			}
+			try { TShock.Log.Warning("[WorldSwitchRouter] 配置解析失败，沿用上一次的值: " + ex.Message, null, null, 0, "WorldSwitchRouterPlugin.cs", "LoadSettings", 123); }
+			catch { }
 		}
-		if (!createIfMissing)
+		finally
 		{
-			return;
-		}
-		try
-		{
-			if (!string.IsNullOrEmpty(configPath))
-			{
-				string? directoryName = Path.GetDirectoryName(configPath);
-				if (!string.IsNullOrEmpty(directoryName))
-				{
-					Directory.CreateDirectory(directoryName);
-				}
-				File.WriteAllText(configPath, JsonSerializer.Serialize(WorldSwitchRouterPlugin.settings, new JsonSerializerOptions
-				{
-					WriteIndented = true
-				}));
-			}
-		}
-		catch
-		{
+			Volatile.Write(ref reading, 0);
 		}
 	}
 
@@ -330,8 +336,9 @@ public sealed class WorldSwitchRouterPlugin : LazyAPI.RouterDispatch, IHotReload
 		if (drops.TryRemove(entry)) pending.TryRemove(new KeyValuePair<string, Pending>(entry.Value.Key, entry.Value.Route));
 	}
 
-	private static void OnTick(ref ReadonlyNoCancelEventArgs<ServerEvent> args)
+	private void OnTick(ref ReadonlyNoCancelEventArgs<ServerEvent> args)
 	{
+		AttachSections();
 		if (!pending.IsEmpty)
 		{
 			long sweep = Volatile.Read(ref nextSweep);
